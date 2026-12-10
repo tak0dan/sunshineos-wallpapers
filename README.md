@@ -18,3 +18,8 @@ The earlier art of each sun is kept in its `classic/` directory.
 
 The images are not free for redistribution: see [LICENSE](LICENSE) (the Sunshine OS Image License). In short, you may use them
 yourself for non-profit purposes and link to them here; do not re-upload copies.
+
+## Collection
+
+Every sun also has `collection/`: five wallpapers made for its character (minimal, ASCII, professional, unique,
+abstract), 3840x2160 and 1920x1080. The same licence applies.
