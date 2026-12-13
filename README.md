@@ -10,8 +10,10 @@ The wallpapers and logos of the Sunshine OS suns, one directory per sun.
 | `capella/` | Capella (yellow) | the same set |
 | `polaris/` | Polaris (white) | the same set |
 | `canopus/` | Canopus (purple) | the same set |
+| `eirwen/` | Eirwen · WISE J085510.83 (blue-cyan) | 5 themed wallpapers and a unique logo with a white glow |
+| `eliz/` | Eliz · Yelyzaveta (pink) | 5 themed wallpapers and a unique logo with a warm yellow glow |
 
-The five scenes of each sun: in your hands, the gate, orbit, emblem, dawn. The 3840x2160 files are upscaled from the originals.
+The five scenes of each sun: in your hands, the gate, orbit, emblem, dawn. The 3840x2160 files are upscaled from the originals. Eirwen and Eliz follow the same five-scene layout and image sizes.
 The earlier art of each sun is kept in its `classic/` directory.
 
 ## License
