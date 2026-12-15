@@ -13,9 +13,9 @@ The wallpapers and logos of the Sunshine OS suns, one directory per sun.
 | `eirwen/` | Eirwen · WISE J085510.83 (blue-cyan) | 5 themed wallpapers and a unique logo with a white glow |
 | `eliz/` | Eliz (Y3l4Z-4V3T4, pink) | 5 themed wallpapers and a unique logo with a warm yellow glow |
 | `midra/` | Midra (toxic sulfur-yellow) | 5 development wallpapers and a transparent eclipse-flame logo |
+| `priorus/` | Priorus (purple and gold) | 5 wallpapers and a transparent flame-A logo |
 
-The five scenes of each sun remake Sol’s signature compositions: a girl holding a sun, the celestial gate, orbiting sun, radiant emblem, and mountain dawn. The 3840x2160 files are upscaled from the originals. Eirwen and Eliz follow the same five-scene layout and image sizes. Midra is still in development; its set follows the same five-image format with toxic eclipse-fire scenes.
-The earlier art of each sun is kept in its `classic/` directory.
+The five classic scenes of each sun remake Sol’s signature compositions: a girl holding a sun, the celestial gate, orbiting suns, radiant emblem, and mountain dawn. Each keeps its own visual language: Eirwen uses ice-blue crystals and tiny blue flowers, Eliz uses a pink sunflower and warm golden glow, Midra uses a restrained black-centered frenzy-flame eclipse, and Priorus uses purple and gold. The 3840x2160 files are upscaled from the generated originals. The replaced Eirwen, Eliz, and Midra sets remain in their `classic/` directories.
 
 ## License
 
@@ -24,5 +24,5 @@ yourself for non-profit purposes and link to them here; do not re-upload copies.
 
 ## Collection
 
-Every sun also has `collection/`: five wallpapers made for its character (minimal, ASCII, professional, unique,
-abstract), 3840x2160 and 1920x1080. The same licence applies.
+Each published sun also has `collection/`: five wallpapers made for its character (minimal, ASCII, professional, unique,
+abstract), 3840x2160 and 1920x1080. The ASCII image is a colored terminal-glyph rendering of a scene, not pixel art. The same licence applies.
