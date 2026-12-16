@@ -25,3 +25,5 @@ The images remain copyrighted under the [Sunshine OS Image License](LICENSE). Pe
 
 Each published sun also has `collection/`: five wallpapers made for its character (minimal, ASCII, professional, unique,
 abstract), 3840x2160 and 1920x1080. The ASCII image is a colored terminal-glyph rendering of a scene, not pixel art. The same licence applies.
+
+On 2026-12-16, the Eliz, Eirwen, and Midra collections were recomposed against Sol's five reference roles. Their palette and motifs remain Sun-specific while the abstract flow, glyph scene, quiet minimal image, desktop workspace, and narrative image retain the collection's established composition language.
