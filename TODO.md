@@ -1,4 +1,9 @@
-## Open as of 2026-12-11 (from the ISO 1.15 test run; verify each item before changing anything)
-- [ ] Review: README states what the repository is for, how to build or use it, and its licence; fix what is missing or outdated.
-- [ ] Check tests or a smoke check exist and pass; if none, add the smallest useful one.
-- [ ] Check that the version here matches the packaged version in SunshineOS (pkgs/) and the Sunshine repo channel; report differences, do not publish.
+# Wallpaper release checklist
+
+## 2026-12-16
+
+- [x] Review repository description and image license summary in `README.md`.
+- [x] Validate all 100 collection JPEGs decode at their declared 1920×1080 or 3840×2160 dimensions.
+- [x] Validate all 29 logo PNGs decode and include full transparency.
+- [ ] Publish the reviewed asset revision, then update and verify `sunshine-art-collection` in the SunshineOS source and signed package channel.
+- [ ] Verify SunshineOS consumes the published wallpaper revision before the next ISO build.

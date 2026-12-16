@@ -15,12 +15,11 @@ The wallpapers and logos of the Sunshine OS suns, one directory per sun.
 | `midra/` | Midra (toxic sulfur-yellow) | 5 development wallpapers and a transparent eclipse-flame logo |
 | `priorus/` | Priorus (purple and gold) | 5 wallpapers and a transparent flame-A logo |
 
-The five classic scenes of each sun remake Sol’s signature compositions: a girl holding a sun, the celestial gate, orbiting suns, radiant emblem, and mountain dawn. Each keeps its own visual language: Eirwen uses ice-blue crystals and tiny blue flowers, Eliz uses a pink sunflower and warm golden glow, Midra uses a restrained black-centered frenzy-flame eclipse, and Priorus uses purple and gold. The 3840x2160 files are upscaled from the generated originals. The replaced Eirwen, Eliz, and Midra sets remain in their `classic/` directories.
+The five classic scenes of each sun remake Sol’s signature compositions: a girl holding a sun, the celestial gate, orbiting suns, radiant emblem, and mountain dawn. Each keeps its own visual language: Eirwen uses ice-blue crystals and tiny blue flowers, Eliz uses a pink sunflower and warm golden glow, Midra uses a restrained black-centered frenzy-flame eclipse, and Priorus uses purple and gold. The 3840x2160 files are upscaled from the generated originals. Earlier Eirwen and Eliz versions remain in their `classic/` directories; Midra’s current files are its first published set.
 
 ## License
 
-The images are not free for redistribution: see [LICENSE](LICENSE) (the Sunshine OS Image License). In short, you may use them
-yourself for non-profit purposes and link to them here; do not re-upload copies.
+The images remain copyrighted under the [Sunshine OS Image License](LICENSE). Personal non-profit use and links are allowed. Redistribution is restricted, with specific permissions for FOSS platforms and GPL-3.0/AGPL-3.0 SunshineOS forks that keep this image license with the assets. The images are not relicensed under GPL or AGPL.
 
 ## Collection
 
