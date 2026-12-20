@@ -23,7 +23,6 @@ The images remain copyrighted under the [Sunshine OS Image License](LICENSE). Pe
 
 ## Collection
 
-Each published sun also has `collection/`: five wallpapers made for its character (minimal, ASCII, professional, unique,
-abstract), 3840x2160 and 1920x1080. The ASCII image is a colored terminal-glyph rendering of a scene, not pixel art. The same licence applies.
+Each published sun also has `collection/`: six wallpapers at 3840x2160 and 1920x1080. The roles are abstract, ASCII, minimal still life, professional interior, unique narrative, and logo-minimal. The logo-minimal image gives each Sun's own transparent mark a quiet, prominent place on a dark field. The minimal still life uses one unrelated object in that Sun's palette. Professional wallpapers use calm indoor architecture without desks. The ASCII image is a colored terminal-glyph rendering of a scene, not pixel art. The same licence applies.
 
-On 2026-12-16, the Eliz, Eirwen, and Midra collections were recomposed against Sol's five reference roles. Their palette and motifs remain Sun-specific while the abstract flow, glyph scene, quiet minimal image, desktop workspace, and narrative image retain the collection's established composition language.
+On 2026-12-16, the Eliz, Eirwen, and Midra collections were recomposed against Sol's five reference roles. Their palettes and motifs remain Sun-specific while the abstract flow, glyph scene, quiet minimal image, indoor architecture, and narrative image retain the collection's established composition language. A later refresh adds the logo-minimal role across all Suns, gives Eliz, Eirwen, Midra, and Priorus a single-object dark still life, and replaces desk scenes with sparse interiors.
