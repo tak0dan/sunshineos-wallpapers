@@ -1,38 +1,103 @@
-"""Temple logo: Sol's mark (the flame "A" and its sunburst) in the TempleOS 16-colour reds, without the
-little half sun, and with a column standing in the middle from the feet of the "A" up to the arch."""
-import numpy as np, subprocess, io
+"""Temple logo, cleaned from the draft logo-source.png: the flame "A" in red, open at the apex, around a white
+column broken diagonally at the top, which completes the silhouette. The draft is on white, with a hand-drawn
+break and a column pasted together from pieces: the background is keyed out, the shaft is one clean extrusion
+and the break is redrawn along the drawn outline."""
+import pathlib
+
+import numpy as np
 from PIL import Image, ImageDraw
-import pathlib; W=str(pathlib.Path(__file__).resolve().parents[2])
-RED=(0xAA,0,0); LTRED=(0xFF,0x55,0x55); WHITE=(255,255,255)
-def mask():
-    a=np.asarray(Image.open(f"{W}/sol/logo.png").convert("RGBA")).astype(float)
-    al=a[...,3].copy(); yy,xx=np.mgrid[0:512,0:512]
-    # the half sun: inside its circle and above the line of the horizon
-    al[((xx-260)**2+(yy-396)**2<41**2)&(yy<381+4*((xx-260)/37.5)**2)]=0
-    return al/255, a
-def column(al):
-    # base, shaft and capital, drawn 4x and scaled down for clean edges; from the feet of the "A" to its arch
-    feet=int(np.nonzero((al>0.5).any(axis=1))[0].max())
-    apex=next(y for y in range(230,100,-1) if al[y,260]>0.5)
-    im=Image.new("L",(2048,2048),0); d=ImageDraw.Draw(im)
-    def box(x0,y0,x1,y1): d.rectangle((x0*4,y0*4,x1*4-1,y1*4-1),fill=255)
-    box(251,apex-4,269,feet-12)                  # shaft, running into the arch
-    box(244,feet-12,276,feet-6); box(237,feet-6,283,feet+1)   # base
-    return np.asarray(im.resize((512,512),Image.LANCZOS))/255
-def recolour():
-    al,a=mask(); L=(0.2126*a[...,0]+0.7152*a[...,1]+0.0722*a[...,2])/255
-    bar=column(al)
-    shade=0.82-0.3*np.mgrid[0:512,0:512][0]/512                     # the column is lit from above
-    L=np.where(bar>0.02,shade,L); al=np.maximum(al,bar)
-    # lum ramp over the stroke: shadow RED -> LTRED -> highlight (LTRED lifted toward white by 35%)
-    hi=tuple(int(c+(255-c)*0.35) for c in LTRED)
-    t=np.clip((L-0.35)/0.6,0,1)[...,None]
-    r=np.array(RED)*(1-np.minimum(t*2,1))+np.array(LTRED)*np.minimum(t*2,1)
-    r=r*(1-np.clip(t*2-1,0,1))+np.array(hi)*np.clip(t*2-1,0,1)
-    out=np.dstack([r,al*255]).astype(np.uint8); return Image.fromarray(out,"RGBA")
-def build():
-    return recolour()
-if __name__=="__main__":
-    l=build(); l.save("out/logo.png"); l.resize((256,256),Image.LANCZOS).save("out/logo-256.png")
-    m=Image.new("RGBA",l.size,(255,255,255,0)); m.putalpha(l.getchannel("A")); m.save("out/logo-mono.png")
-    bg=Image.new("RGBA",(1024,512),(34,34,34,255)); bg.alpha_composite(l,(0,0)); bg.alpha_composite(Image.open(f"{W}/sol/logo.png").convert("RGBA"),(512,0)); bg.save("out/logo-check.png")
+
+SOURCE = pathlib.Path(__file__).with_name("logo-source.png")
+BASE_TOP = 986                      # where the drawn base begins
+SHAFT = (567, 704)                  # the shaft's sides just above it
+TOP_SHAFT = (570, 700)              # and at the break (a slight taper)
+GAP = 18                            # clear space between the column and the "A"
+BREAK = [(568, 50), (576, 45), (590, 52), (606, 60), (611, 70), (620, 63), (634, 72), (648, 71), (655, 87),
+         (668, 92), (674, 99), (687, 104), (696, 122), (700, 143)]
+
+
+def red_strokes(rgb):
+    """Key the red flame strokes out of the white paper, without a white fringe."""
+    r, g, b = (rgb[..., i] for i in range(3))
+    alpha = np.clip((255 - (g + b) / 2 - 12) / 200, 0, 1)
+    alpha[r - g < 25] = 0                              # white, grey and black are not flame
+    colour = (rgb - (1 - alpha[..., None]) * 255) / np.maximum(alpha, 0.01)[..., None]
+    x = np.arange(rgb.shape[1])
+    alpha[:, (x > SHAFT[0] - GAP) & (x < SHAFT[1] + GAP)] = 0
+    return np.dstack([np.clip(colour, 0, 255), alpha * 255]).astype(np.uint8)
+
+
+def column(source):
+    """Shaft, break and base on a layer of their own."""
+    size = source.size
+    layer = Image.new("RGBA", size)
+    profile = source.crop((SHAFT[0], 830, SHAFT[1], 831))       # one clean row of the fluting
+    straight = profile.resize((profile.width, BASE_TOP - 40))
+    # tapered as one quad, so the sides are straight lines: top-left, bottom-left, bottom-right, top-right of the input
+    w, h = straight.size
+    x0, x1 = TOP_SHAFT[0] - SHAFT[0], TOP_SHAFT[1] - SHAFT[0]
+    top_scale = w / (x1 - x0)
+    taper = straight.convert("RGBA").transform((w, h), Image.QUAD, (-x0 * top_scale, 0, 0, h, w, h, w + (w - x1) * top_scale, 0),
+                                                Image.BICUBIC)
+    layer.paste(taper, (SHAFT[0], 40))
+
+    big = lambda points: [(x * 4, y * 4) for x, y in points]
+    keep = Image.new("L", (size[0] * 4, size[1] * 4))
+    ImageDraw.Draw(keep).polygon(big(BREAK + [(SHAFT[1] + 2, BASE_TOP), (SHAFT[0] - 2, BASE_TOP)]), fill=255)
+    keep = keep.resize(size, Image.LANCZOS)
+    layer.putalpha(Image.composite(layer.getchannel("A"), Image.new("L", size), keep))
+
+    # the face of the fracture: rough stone, lit from the upper left
+    face = Image.new("RGBA", (size[0] * 4, size[1] * 4))
+    d = ImageDraw.Draw(face)
+    depth = (13, 22, 17, 30, 19, 27, 16, 33, 21, 26, 18, 24, 15, 10)
+    low = [(x, y + h) for (x, y), h in zip(BREAK, depth)]
+    for i in range(len(BREAK) - 1):
+        shade = (196, 172, 214, 184, 160)[i % 5]
+        d.polygon(big([BREAK[i], BREAK[i + 1], low[i + 1], low[i]]), fill=(shade, shade, shade + 6, 255))
+    d.line(big(BREAK), fill=(236, 236, 240, 255), width=14, joint="curve")
+    d.line(big(low), fill=(140, 140, 148, 255), width=8, joint="curve")
+    face = face.resize(size, Image.LANCZOS)
+    face.putalpha(Image.composite(face.getchannel("A"), Image.new("L", size), layer.getchannel("A")))
+    layer.alpha_composite(face)
+
+    # the base is turned stone: symmetrical, its half width read row by row and smoothed
+    grey = np.asarray(source.convert("L"))
+    rows, halves, middles = [], [], []
+    for y in range(BASE_TOP, 1100):
+        xs = np.nonzero(grey[y, 500:770] < 244)[0]
+        if len(xs) > 40:
+            rows.append(y)
+            halves.append((xs[-1] - xs[0]) / 2)
+            middles.append(500 + (xs[-1] + xs[0]) / 2)
+    middle = float(np.median(middles))
+    halves = [float(np.median(halves[max(0, i - 3):i + 4])) for i in range(len(halves))]
+    outline = [(middle - h, y) for y, h in zip(rows, halves)] + [(middle + h, y) for y, h in zip(rows, halves)][::-1]
+    mask = Image.new("L", (size[0] * 4, size[1] * 4))
+    ImageDraw.Draw(mask).polygon(big(outline), fill=255)
+    mask = mask.resize(size, Image.LANCZOS)
+    base = source.convert("RGBA")
+    base.putalpha(mask)
+    layer.alpha_composite(base)
+    return layer
+
+
+def build(width=512, height=504):
+    source = Image.open(SOURCE).convert("RGB")
+    art = Image.fromarray(red_strokes(np.asarray(source).astype(float)), "RGBA")
+    art.alpha_composite(column(source))
+    art = art.crop(art.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox())
+    scale = min((width - 16) / art.width, (height - 8) / art.height)
+    art = art.resize((round(art.width * scale), round(art.height * scale)), Image.LANCZOS)
+    out = Image.new("RGBA", (width, height))
+    out.alpha_composite(art, ((width - art.width) // 2, (height - art.height) // 2))
+    return out
+
+
+if __name__ == "__main__":
+    l = build()
+    l.save("out/logo.png")
+    l.resize((256, 252), Image.LANCZOS).save("out/logo-256.png")
+    m = Image.new("RGBA", l.size, (255, 255, 255, 0))
+    m.putalpha(l.getchannel("A"))
+    m.save("out/logo-mono.png")

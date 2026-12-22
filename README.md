@@ -14,7 +14,7 @@ The wallpapers and logos of the Sunshine OS suns, one directory per sun.
 | `eliz/` | Eliz (Y3l4Z-4V3T4, pink) | 5 themed wallpapers and a unique logo with a warm yellow glow |
 | `midra/` | Midra (toxic sulfur-yellow) | 5 development wallpapers and a transparent eclipse-flame logo |
 | `priorus/` | Priorus (purple and gold) | 5 wallpapers and a transparent flame-A logo |
-| `temple/` | Temple | the flame mark in TempleOS reds with Sol's sunburst, a column through the middle, and matching wallpapers (`tools/temple-art/`) |
+| `temple/` | Temple | the flame "A" in red around a white column broken diagonally at the top, and matching wallpapers (`tools/temple-art/`) |
 
 The five classic scenes of each sun remake Sol’s signature compositions: a girl holding a sun, the celestial gate, orbiting suns, radiant emblem, and mountain dawn. Each keeps its own visual language: Eirwen uses ice-blue crystals and tiny blue flowers, Eliz uses a pink sunflower and warm golden glow, Midra uses a restrained black-centered frenzy-flame eclipse, and Priorus uses purple and gold. The 3840x2160 files are upscaled from the generated originals. Earlier Eirwen and Eliz versions remain in their `classic/` directories; Midra’s current files are its first published set.
 
