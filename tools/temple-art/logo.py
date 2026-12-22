@@ -5,7 +5,7 @@ and the break is redrawn along the drawn outline."""
 import pathlib
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 SOURCE = pathlib.Path(__file__).with_name("logo-source.png")
 BASE_TOP = 986                      # where the drawn base begins
@@ -83,21 +83,43 @@ def column(source):
 
 
 def build(width=512, height=504):
+    """Drawn at the size asked for, so the column's outline is one pixel there."""
     source = Image.open(SOURCE).convert("RGB")
-    art = Image.fromarray(red_strokes(np.asarray(source).astype(float)), "RGBA")
-    art.alpha_composite(column(source))
-    art = art.crop(art.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox())
-    scale = min((width - 16) / art.width, (height - 8) / art.height)
-    art = art.resize((round(art.width * scale), round(art.height * scale)), Image.LANCZOS)
-    out = Image.new("RGBA", (width, height))
-    out.alpha_composite(art, ((width - art.width) // 2, (height - art.height) // 2))
+    red = Image.fromarray(red_strokes(np.asarray(source).astype(float)), "RGBA")
+    white = column(source)
+    both = Image.alpha_composite(red, white)
+    box = both.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox()
+    scale = min((width - 16) / (box[2] - box[0]), (height - 8) / (box[3] - box[1]))
+    size = (round((box[2] - box[0]) * scale), round((box[3] - box[1]) * scale))
+    at = ((width - size[0]) // 2, (height - size[1]) // 2)
+
+    def placed(layer):
+        out = Image.new("RGBA", (width, height))
+        out.alpha_composite(layer.crop(box).resize(size, Image.LANCZOS), at)
+        return out
+
+    def flat(alpha, colour):
+        layer = Image.new("RGBA", alpha.size, (*colour, 0))
+        layer.putalpha(alpha)
+        return layer
+
+    out, white = placed(red), placed(white)
+    shape = white.getchannel("A")
+    # a soft shadow to the lower right, then a one-pixel outline: the column reads on white, neither shows as a line
+    offset = max(1, round(width / 128))
+    shadow = Image.new("L", (width, height))
+    shadow.paste(shape, (offset, offset))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(width / 128)).point(lambda a: a * 45 // 100)
+    out.alpha_composite(flat(shadow, (0, 0, 0)))
+    out.alpha_composite(flat(shape.filter(ImageFilter.MaxFilter(3)).point(lambda a: a * 65 // 100), (105, 105, 116)))
+    out.alpha_composite(white)
     return out
 
 
 if __name__ == "__main__":
     l = build()
     l.save("out/logo.png")
-    l.resize((256, 252), Image.LANCZOS).save("out/logo-256.png")
+    build(256, 252).save("out/logo-256.png")
     m = Image.new("RGBA", l.size, (255, 255, 255, 0))
     m.putalpha(l.getchannel("A"))
     m.save("out/logo-mono.png")
