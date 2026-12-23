@@ -1,3 +1,5 @@
+[English](README.md) | [Українська](README.uk.md) | [Español](README.es.md) | [Français](README.fr.md)
+
 # Sunshine OS wallpapers
 
 The wallpapers and logos of the Sunshine OS suns, one directory per sun.
