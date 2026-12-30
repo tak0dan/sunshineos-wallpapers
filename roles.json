@@ -1,0 +1,11 @@
+{
+ "resolutions": ["1920x1080", "3840x2160"],
+ "roles": {
+  "flower": "wallpaper-4-{res}.jpg",
+  "minimal": "collection/minimal-{res}.jpg",
+  "professional": "collection/professional-{res}.jpg",
+  "abstract": "collection/abstract-{res}.jpg"
+ },
+ "overrides": {"sol": {"flower": "SunshineOS-desktop.png"}},
+ "seriousness": ["minimal", "professional", "abstract", "flower"]
+}
